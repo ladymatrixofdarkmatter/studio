@@ -49,29 +49,7 @@ const threatAssessmentFlow = ai.defineFlow(
     outputSchema: ThreatAssessmentOutputSchema,
   },
   async input => {
-    // In a real application, you might add more complex logic here.
-    // For this educational example, we'll determine security based on keywords.
-    const isMalwareDetected = /malware|virus|trojan/i.test(input.simulatedLog);
-    const isUnauthorizedAccess = /unauthorized access|brute-force|intrusion/i.test(input.simulatedLog);
-
-    if (isMalwareDetected || isUnauthorizedAccess) {
-        return {
-            isSecure: false,
-            assessment: 'Potential threat detected. Immediate action recommended.',
-        };
-    }
-
-    // If no specific threats are found, we call the LLM for a general assessment.
     const { output } = await prompt(input);
-
-    // Provide a default secure message if the LLM returns a generic or empty assessment.
-    if (output && output.isSecure && output.assessment.length > 10) {
-       return output;
-    } else {
-       return {
-           isSecure: true,
-           assessment: 'No threats detected. System is secure.',
-       };
-    }
+    return output!;
   }
 );
