@@ -48,7 +48,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto">
       <Card>
         <CardHeader>
-          <CardTitle>Settings</CardTitle>
+          <CardTitle className="underline">Settings</CardTitle>
           <CardDescription>
             Manage your payout settings and preferences.
           </CardDescription>
@@ -63,7 +63,7 @@ export default function SettingsPage() {
                   <FormItem>
                     <FormLabel>Bitcoin Wallet Address</FormLabel>
                      <div className="flex items-center">
-                        <Wallet className="h-5 w-5 mr-3 text-muted-foreground" />
+                        <Wallet className="h-5 w-5 mr-3 text-icon" />
                         <FormControl>
                           <Input placeholder="Enter your BTC wallet address..." {...field} />
                         </FormControl>

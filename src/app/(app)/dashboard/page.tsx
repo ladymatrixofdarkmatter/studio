@@ -23,8 +23,8 @@ export default function DashboardPage() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Mining Status</CardTitle>
-                        <Activity className="h-4 w-4 text-muted-foreground" />
+                        <CardTitle className="text-sm font-medium underline">Mining Status</CardTitle>
+                        <Activity className="h-4 w-4 text-icon" />
                     </CardHeader>
                     <CardContent>
                         <div className="flex items-center gap-2">
@@ -42,19 +42,19 @@ export default function DashboardPage() {
                 <StatsCard
                     title="Current Hashrate"
                     value={`${hashrate.toFixed(2)} TH/s`}
-                    icon={<Zap className="h-4 w-4 text-muted-foreground" />}
+                    icon={<Zap className="h-4 w-4 text-icon" />}
                     footer="SHA-256 Algorithm"
                 />
                 <StatsCard
                     title="Projected Earnings"
                     value="$22.45"
-                    icon={<Bitcoin className="h-4 w-4 text-muted-foreground" />}
+                    icon={<Bitcoin className="h-4 w-4 text-icon" />}
                     footer="per 24 hours"
                 />
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Threat Monitor</CardTitle>
-                        <Shield className="h-4 w-4 text-muted-foreground" />
+                        <CardTitle className="text-sm font-medium underline">Threat Monitor</CardTitle>
+                        <Shield className="h-4 w-4 text-icon" />
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">Secure</div>
@@ -71,8 +71,8 @@ export default function DashboardPage() {
                 </div>
                  <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2">
-                            <List />
+                        <CardTitle className="flex items-center gap-2 underline">
+                            <List className="text-icon"/>
                             Mining Operations
                         </CardTitle>
                         <CardDescription>
@@ -81,15 +81,15 @@ export default function DashboardPage() {
                     </CardHeader>
                     <CardContent className="space-y-4 text-sm">
                         <div className="flex items-center justify-between border-b pb-2">
-                            <span className="text-muted-foreground flex items-center gap-2"><Zap /> Algorithm</span>
+                            <span className="text-muted-foreground flex items-center gap-2"><Zap className="text-icon"/> Algorithm</span>
                             <span className="font-mono font-bold">SHA-256</span>
                         </div>
                         <div className="flex items-center justify-between border-b pb-2">
-                            <span className="text-muted-foreground flex items-center gap-2"><Clock /> Next Block Est.</span>
+                            <span className="text-muted-foreground flex items-center gap-2"><Clock className="text-icon"/> Next Block Est.</span>
                             <span className="font-mono font-bold">~7 min 45s</span>
                         </div>
                         <div className="flex items-center justify-between">
-                            <span className="text-muted-foreground flex items-center gap-2"><Wallet /> Next Deposit</span>
+                            <span className="text-muted-foreground flex items-center gap-2"><Wallet className="text-icon"/> Next Deposit</span>
                             <span className="font-mono font-bold">11:30 PM PST</span>
                         </div>
                     </CardContent>

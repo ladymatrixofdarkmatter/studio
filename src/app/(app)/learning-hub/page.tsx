@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 const StatCard = ({ title, value, tooltip, icon }: { title: string, value: string, tooltip: string, icon: React.ReactNode }) => (
     <Card>
         <CardHeader className="pb-2">
-            <CardTitle className="text-lg flex items-center justify-between">
+            <CardTitle className="text-lg flex items-center justify-between underline">
                 <div className="flex items-center gap-2">
                     {icon}
                     <span>{title}</span>
@@ -16,7 +16,7 @@ const StatCard = ({ title, value, tooltip, icon }: { title: string, value: strin
                  <TooltipProvider>
                     <Tooltip>
                         <TooltipTrigger asChild>
-                            <HelpCircle className="h-4 w-4 text-muted-foreground cursor-pointer" />
+                            <HelpCircle className="h-4 w-4 text-icon cursor-pointer" />
                         </TooltipTrigger>
                         <TooltipContent>
                             <p>{tooltip}</p>
@@ -44,7 +44,7 @@ const Block = ({ height, transactions, size, miner }: { height: number, transact
             <p className="text-sm font-mono">{size}</p>
             <p className="text-xs text-muted-foreground">Mined by <span className="font-semibold text-accent">{miner}</span></p>
         </div>
-        <ArrowRight className="h-5 w-5 text-muted-foreground" />
+        <ArrowRight className="h-5 w-5 text-icon" />
     </div>
 )
 
@@ -53,7 +53,7 @@ export default function LearningHubPage() {
   return (
     <div className="container mx-auto p-4">
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold font-headline mb-2">Blockchain Explorer</h1>
+        <h1 className="text-4xl font-bold font-headline mb-2 underline">Blockchain Explorer</h1>
         <p className="text-lg text-muted-foreground">An interactive overview of the mining process.</p>
       </div>
 
@@ -62,31 +62,31 @@ export default function LearningHubPage() {
                 title="Hashrate"
                 value="125.3 TH/s"
                 tooltip="The total combined computational power being used to mine and process transactions on the network."
-                icon={<Zap className="text-primary" />}
+                icon={<Zap className="text-icon" />}
             />
             <StatCard
                 title="Difficulty"
                 value="83.1 T"
                 tooltip="A relative measure of how difficult it is to find a new block. The difficulty adjusts to keep block times stable."
-                icon={<Cpu className="text-primary" />}
+                icon={<Cpu className="text-icon" />}
             />
              <StatCard
                 title="Next Block"
                 value="~8 min"
                 tooltip="The estimated time until the next block is found and added to the blockchain."
-                icon={<Clock className="text-primary" />}
+                icon={<Clock className="text-icon" />}
             />
              <StatCard
                 title="Reward"
                 value="3.125 BTC"
                 tooltip="The amount of new Bitcoin rewarded to the miner who successfully solves a block. This halves approximately every four years."
-                icon={<Bitcoin className="text-primary" />}
+                icon={<Bitcoin className="text-icon" />}
             />
         </div>
 
       <Card>
         <CardHeader>
-            <CardTitle>Latest Blocks</CardTitle>
+            <CardTitle className="underline">Latest Blocks</CardTitle>
             <CardDescription>A real-time feed of new blocks being added to the blockchain.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
