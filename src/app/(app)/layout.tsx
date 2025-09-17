@@ -66,7 +66,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <div className="m-2 flex flex-1 flex-col rounded-lg border-2 border-primary">
+          <div className="m-2 flex flex-1 flex-col rounded-lg border-2 border-primary shadow-[0_0_15px_hsl(var(--lavender))]">
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
