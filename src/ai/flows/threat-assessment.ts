@@ -17,8 +17,10 @@ export const ThreatAssessmentInputSchema = z.object({
 export type ThreatAssessmentInput = z.infer<typeof ThreatAssessmentInputSchema>;
 
 export const ThreatAssessmentOutputSchema = z.object({
-  isSecure: z.boolean().describe('Whether the system is currently considered secure.'),
-  assessment: z.string().describe('A brief summary of the security status and any detected threats.'),
+  threatLevel: z.enum(["None", "Low", "Medium", "High"]).describe("The assessed threat level."),
+  threatType: z.string().describe("The category of the threat, e.g., 'Malware', 'Unauthorized Access', 'Network Anomaly', or 'None'."),
+  recommendation: z.string().describe("A specific, actionable step to mitigate the threat."),
+  summary: z.string().describe('A brief, one-sentence summary of the security status.'),
 });
 export type ThreatAssessmentOutput = z.infer<typeof ThreatAssessmentOutputSchema>;
 
@@ -36,7 +38,9 @@ const prompt = ai.definePrompt({
 
 Analyze the following simulated network log for any potential threats, such as malware, unauthorized access, or network intrusions.
 
-Based on your analysis, determine if the system is secure. Provide a concise, one-sentence assessment of the current security status.
+Based on your analysis, determine the threat level, threat type, a specific recommendation for mitigation, and a concise, one-sentence summary of the security status.
+
+If no threats are found, the threat level should be "None", the type should be "None", the recommendation should be "No action required", and the summary should state that the system is secure.
 
 Simulated Log: "{{{simulatedLog}}}"
 `,

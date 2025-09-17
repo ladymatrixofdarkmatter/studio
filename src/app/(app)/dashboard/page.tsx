@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Bitcoin, Shield, Zap, Clock, List, Wallet } from "lucide-react";
+import { Activity, Bitcoin, Shield, Zap, Clock, List, Wallet, AlertTriangle } from "lucide-react";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { ProfitabilityChart } from "@/components/dashboard/profitability-chart";
 import { useEffect, useState } from "react";
@@ -8,13 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { handleThreatAssessment } from "@/app/actions";
 import { Loader2 } from "lucide-react";
+import type { ThreatAssessmentOutput } from "@/ai/flows/threat-assessment";
 
-type ThreatStatus = "Secure" | "Vulnerable" | "Unknown";
+type ThreatLevel = "None" | "Low" | "Medium" | "High";
 
 export default function DashboardPage() {
     const [hashrate, setHashrate] = useState(0);
-    const [threatStatus, setThreatStatus] = useState<ThreatStatus>("Unknown");
-    const [threatDescription, setThreatDescription] = useState("Analyzing network traffic...");
+    const [threatAssessment, setThreatAssessment] = useState<ThreatAssessmentOutput | null>(null);
     const [isCheckingThreats, setIsCheckingThreats] = useState(true);
 
     useEffect(() => {
@@ -27,34 +27,45 @@ export default function DashboardPage() {
     useEffect(() => {
         const checkThreats = async () => {
             setIsCheckingThreats(true);
-            const response = await handleThreatAssessment({ simulatedLog: "Checking for unauthorized access attempts..." });
+            const response = await handleThreatAssessment({ simulatedLog: "Unusual outbound connection to 192.168.1.105:8080 detected from miner process." });
             if (response.success && response.data) {
-                setThreatStatus(response.data.isSecure ? "Secure" : "Vulnerable");
-                setThreatDescription(response.data.assessment);
+                setThreatAssessment(response.data);
             } else {
-                setThreatStatus("Unknown");
-                setThreatDescription("Could not assess network threats.");
+                setThreatAssessment({
+                    threatLevel: "High",
+                    threatType: "System Error",
+                    recommendation: "Threat monitor is offline. Restart the application.",
+                    summary: "Could not assess network threats."
+                });
             }
             setIsCheckingThreats(false);
         };
         checkThreats();
     }, []);
 
-    const getThreatBadgeVariant = () => {
-        switch (threatStatus) {
-            case "Secure":
+    const getThreatBadgeVariant = (level: ThreatLevel) => {
+        switch (level) {
+            case "None":
                 return "outline";
-            case "Vulnerable":
+            case "Low":
+                return "secondary";
+            case "Medium":
+                return "default";
+            case "High":
                 return "destructive";
             default:
                 return "secondary";
         }
     };
-     const getThreatColor = () => {
-        switch (threatStatus) {
-            case "Secure":
+     const getThreatColor = (level: ThreatLevel) => {
+        switch (level) {
+            case "None":
                 return "text-accent";
-            case "Vulnerable":
+            case "Low":
+                 return "text-yellow-500";
+            case "Medium":
+                return "text-primary";
+            case "High":
                 return "text-destructive";
             default:
                 return "text-muted-foreground";
@@ -95,9 +106,11 @@ export default function DashboardPage() {
                     footer="per 24 hours"
                 />
                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium underline text-glow">Threat Monitor</CardTitle>
-                        <Shield className="h-4 w-4 text-icon" />
+                    <CardHeader className="pb-2">
+                        <CardTitle className="text-sm font-medium flex items-center justify-between underline text-glow">
+                           <span>Threat Monitor</span>
+                           <Shield className="h-4 w-4 text-icon" />
+                        </CardTitle>
                     </CardHeader>
                     <CardContent>
                         {isCheckingThreats ? (
@@ -105,12 +118,21 @@ export default function DashboardPage() {
                                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
                                 <div className="text-2xl font-bold">Analyzing...</div>
                             </div>
-                        ) : (
-                           <div className={`text-2xl font-bold ${getThreatColor()}`}>{threatStatus}</div>
+                        ) : threatAssessment && (
+                           <>
+                             <div className={`text-2xl font-bold ${getThreatColor(threatAssessment.threatLevel)}`}>{threatAssessment.threatLevel} Threat</div>
+                             <div className="text-xs text-muted-foreground space-x-1">
+                                <Badge variant={getThreatBadgeVariant(threatAssessment.threatLevel)} className="mt-1">{threatAssessment.threatType}</Badge>
+                             </div>
+                             {threatAssessment.threatLevel !== "None" && (
+                                <div className="mt-2 text-xs border-l-2 border-destructive pl-2 text-destructive flex items-start gap-1.5">
+                                    <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0"/>
+                                    <div><span className="font-bold">Recommendation:</span> {threatAssessment.recommendation}</div>
+                                </div>
+                             )}
+                           </>
                         )}
-                        <div className="text-xs text-muted-foreground">
-                           <Badge variant={getThreatBadgeVariant()} className={getThreatColor()}>{threatDescription}</Badge>
-                        </div>
+                        
                     </CardContent>
                 </Card>
 

@@ -1,8 +1,8 @@
-"use server";
+'use server';
 
 import { automatedMiningSetup, AutomatedMiningSetupInput } from "@/ai/flows/automated-mining-setup";
 import { hardwareCompatibilityAssessment, HardwareCompatibilityAssessmentInput } from "@/ai/flows/hardware-compatibility-assessment";
-import { threatAssessment, ThreatAssessmentInput } from "@/ai/flows/threat-assessment";
+import { threatAssessment, ThreatAssessmentInput, ThreatAssessmentOutput } from "@/ai/flows/threat-assessment";
 
 
 export async function handleAutomatedSetup(input: AutomatedMiningSetupInput) {
@@ -25,7 +25,7 @@ export async function handleCompatibilityCheck(input: HardwareCompatibilityAsses
     }
 }
 
-export async function handleThreatAssessment(input: ThreatAssessmentInput) {
+export async function handleThreatAssessment(input: ThreatAssessmentInput): Promise<{ success: boolean; data?: ThreatAssessmentOutput; error?: string; }> {
     try {
         const result = await threatAssessment(input);
         return { success: true, data: result };
