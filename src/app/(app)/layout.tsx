@@ -11,7 +11,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Gauge, Cpu, Settings, Wrench, Code, BookOpen, List } from "lucide-react";
+import { Gauge, Cpu, Settings, Wrench, Code, BookOpen } from "lucide-react";
 import AppLogo from "@/components/app-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,9 +25,25 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { BetaDisclaimerDialog } from "@/components/beta-disclaimer-dialog";
+import { useState, useEffect } from "react";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+
+  useEffect(() => {
+    const hasAcknowledged = localStorage.getItem("beta-ack");
+    if (hasAcknowledged !== "true") {
+      setShowDisclaimer(true);
+    }
+  }, []);
+
+  const handleAcknowledge = () => {
+    localStorage.setItem("beta-ack", "true");
+    setShowDisclaimer(false);
+  };
+
 
   const navItems = [
     { href: "/dashboard", icon: <Gauge />, label: "Dashboard" },
@@ -69,6 +85,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
+         {showDisclaimer && <BetaDisclaimerDialog onAcknowledge={handleAcknowledge} />}
         <header className="flex h-14 items-center justify-between border-b px-4 md:justify-end">
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
