@@ -59,7 +59,7 @@ export default function DashboardPage() {
                     <CardContent>
                         <div className="text-2xl font-bold">Secure</div>
                         <div className="text-xs text-muted-foreground">
-                           <Badge variant="secondary" className="bg-green-500/20 text-green-400 border-none">No threats detected</Badge>
+                           <Badge variant="outline" className="border-accent text-accent">No threats detected</Badge>
                         </div>
                     </CardContent>
                 </Card>

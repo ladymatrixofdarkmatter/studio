@@ -144,7 +144,7 @@ export default function CompatibilityPage() {
                 <>
                   <CheckCircle className="h-16 w-16 text-accent" />
                   <h3 className="text-2xl font-bold">Compatible</h3>
-                  <Badge className="bg-green-500/20 text-green-400 border-none">Ready to Mine!</Badge>
+                  <Badge variant="outline" className="border-accent text-accent">Ready to Mine!</Badge>
                 </>
               ) : (
                 <>
