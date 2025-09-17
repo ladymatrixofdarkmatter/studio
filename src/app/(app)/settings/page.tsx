@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Wallet, Save } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { useEffect } from "react";
 
 const formSchema = z.object({
   walletAddress: z.string().min(26, "Please enter a valid Bitcoin address.").max(62, "Please enter a valid Bitcoin address."),
@@ -27,8 +28,16 @@ export default function SettingsPage() {
     },
   });
 
+  useEffect(() => {
+    const savedSettings = localStorage.getItem("minerEaseSettings");
+    if (savedSettings) {
+      const { walletAddress, autoPayout } = JSON.parse(savedSettings);
+      form.reset({ walletAddress, autoPayout });
+    }
+  }, [form]);
+
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    localStorage.setItem("minerEaseSettings", JSON.stringify(values));
     toast({
       title: "Settings Saved",
       description: "Your payout information has been updated.",
