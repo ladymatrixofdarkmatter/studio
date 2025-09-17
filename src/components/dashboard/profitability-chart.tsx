@@ -76,8 +76,8 @@ export function ProfitabilityChart() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
-              <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
-              <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} unit="$" />
+              <XAxis dataKey="time" stroke="hsl(var(--lavender))" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis stroke="hsl(var(--lavender))" fontSize={12} tickLine={false} axisLine={false} unit="$" />
               <Tooltip
                 cursor={{ stroke: "hsl(var(--primary))", strokeWidth: 1, strokeDasharray: "3 3" }}
                 content={<ChartTooltipContent indicator="dot" />}
