@@ -91,9 +91,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-auto rounded-full px-4 py-2 text-sm font-headline underline text-lavender">
+               <Link href="/settings" className="relative px-4 py-2 text-sm font-headline underline text-lavender hover:text-lavender/80">
                 Solo Miner
-              </Button>
+              </Link>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="end" forceMount>
               <DropdownMenuLabel className="font-normal">
