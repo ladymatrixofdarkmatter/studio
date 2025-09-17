@@ -139,7 +139,7 @@ export function ProfitabilityChart() {
       <CardHeader>
         <div className="flex justify-between items-start">
             <div>
-                 <CardTitle className="underline text-glow">Pool Profitability</CardTitle>
+                 <CardTitle className="underline text-glow text-base">Pool Profitability</CardTitle>
                 <CardDescription>
                   Est. USD earnings by pool.
                 </CardDescription>
@@ -154,7 +154,7 @@ export function ProfitabilityChart() {
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <div className="h-64 w-full">
+        <div className="h-32 w-full">
           <ChartContainer config={chartConfig}>
             <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: -10 }}>
               <defs>
@@ -190,7 +190,7 @@ export function ProfitabilityChart() {
             </AreaChart>
           </ChartContainer>
         </div>
-         <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-1 mt-4">
+         <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-1 mt-2">
             {chartOrder.map(key => (
                 <div key={key} className="flex items-center space-x-1.5">
                     <Checkbox
@@ -206,22 +206,22 @@ export function ProfitabilityChart() {
                 </div>
             ))}
         </div>
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-center">
+        <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-center">
             {Object.values(aggregateStats).map(stat => (
-                <div key={stat.label} className="rounded-lg p-2 text-xs" style={{ border: `1px solid ${stat.color}`}}>
-                    <h4 className="font-bold truncate" style={{ color: stat.color }}>{stat.label}</h4>
+                <div key={stat.label} className="rounded-lg p-1 text-xs" style={{ border: `1px solid ${stat.color}`}}>
+                    <h4 className="font-bold truncate text-xs" style={{ color: stat.color }}>{stat.label}</h4>
                     <div className="text-muted-foreground grid grid-cols-3 gap-1 mt-1">
                         <div>
-                            <div className="font-bold font-mono text-foreground">${stat.min.toFixed(2)}</div>
-                            <div>Min</div>
+                            <div className="font-bold font-mono text-foreground text-xs">${stat.min.toFixed(2)}</div>
+                            <div className="text-[10px]">Min</div>
                         </div>
                          <div>
-                            <div className="font-bold font-mono text-foreground">${stat.max.toFixed(2)}</div>
-                            <div>Max</div>
+                            <div className="font-bold font-mono text-foreground text-xs">${stat.max.toFixed(2)}</div>
+                            <div className="text-[10px]">Max</div>
                         </div>
                          <div>
-                            <div className="font-bold font-mono text-foreground">${stat.avg.toFixed(2)}</div>
-                            <div>Avg</div>
+                            <div className="font-bold font-mono text-foreground text-xs">${stat.avg.toFixed(2)}</div>
+                            <div className="text-[10px]">Avg</div>
                         </div>
                     </div>
                 </div>

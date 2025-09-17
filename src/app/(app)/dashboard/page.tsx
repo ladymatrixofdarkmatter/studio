@@ -81,24 +81,24 @@ export default function DashboardPage() {
     };
 
     return (
-        <div className="flex flex-col gap-6">
-            <div className="grid gap-6 lg:grid-cols-2">
+        <div className="flex flex-col gap-4">
+            <div className="grid gap-4 lg:grid-cols-2">
                 <ProfitabilityChart />
                 <MiningHistoryChart />
             </div>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <Card>
+                <Card className="p-2">
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <CardTitle className="text-sm font-medium underline text-glow">Mining Status</CardTitle>
                         <Activity className="h-4 w-4 text-icon" />
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pb-2">
                         <div className="flex items-center gap-2">
                             <span className="relative flex h-3 w-3">
                                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
                             </span>
-                            <div className="text-2xl font-bold text-accent">Active</div>
+                            <div className="text-xl font-bold text-accent">Active</div>
                         </div>
                         <p className="text-xs text-muted-foreground">
                             Your rig is online and mining.
@@ -110,35 +110,41 @@ export default function DashboardPage() {
                     value={`${hashrate.toFixed(2)} TH/s`}
                     icon={<Zap className="h-4 w-4 text-icon" />}
                     footer="SHA-256 Algorithm"
+                    className="p-2"
+                    valueClassName="text-xl"
+                    contentClassName="pb-2"
                 />
                 <StatsCard
                     title="Projected Earnings"
                     value="$22.45"
                     icon={<Bitcoin className="h-4 w-4 text-icon" />}
                     footer="per 24 hours"
+                     className="p-2"
+                    valueClassName="text-xl"
+                    contentClassName="pb-2"
                 />
-                <Card>
+                <Card className="p-2">
                     <CardHeader className="pb-2">
                         <CardTitle className="text-sm font-medium flex items-center justify-between underline text-glow">
                            <span>Threat Monitor</span>
                            <Shield className="h-4 w-4 text-icon" />
                         </CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="pb-2">
                         {isCheckingThreats ? (
                             <div className="flex items-center gap-2">
-                                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                                <div className="text-2xl font-bold">Analyzing...</div>
+                                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                                <div className="text-xl font-bold">Analyzing...</div>
                             </div>
                         ) : threatAssessment && (
                            <>
-                             <div className={`text-2xl font-bold ${getThreatColor(threatAssessment.threatLevel)}`}>{threatAssessment.threatLevel} Threat</div>
+                             <div className={`text-xl font-bold ${getThreatColor(threatAssessment.threatLevel)}`}>{threatAssessment.threatLevel} Threat</div>
                              <div className="text-xs text-muted-foreground space-x-1">
                                 <Badge variant={getThreatBadgeVariant(threatAssessment.threatLevel)} className="mt-1">{threatAssessment.threatType}</Badge>
                              </div>
                              {threatAssessment.threatLevel !== "None" && (
-                                <div className="mt-2 text-xs border-l-2 border-destructive pl-2 text-destructive flex items-start gap-1.5">
-                                    <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0"/>
+                                <div className="mt-1 text-xs border-l-2 border-destructive pl-2 text-destructive flex items-start gap-1.5">
+                                    <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0"/>
                                     <div><span className="font-bold">Recommendation:</span> {threatAssessment.recommendation}</div>
                                 </div>
                              )}
@@ -149,10 +155,10 @@ export default function DashboardPage() {
                 </Card>
 
             </div>
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid gap-4 lg:grid-cols-3">
                  <Card className="lg:col-span-3">
-                    <CardHeader>
-                        <CardTitle className="flex items-center gap-2 underline text-glow">
+                    <CardHeader className="p-4">
+                        <CardTitle className="flex items-center gap-2 underline text-glow text-base">
                             <List className="text-icon"/>
                             Mining Operations
                         </CardTitle>
@@ -160,18 +166,18 @@ export default function DashboardPage() {
                             Details about the current mining tasks.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="grid md:grid-cols-3 gap-y-4 text-sm">
+                    <CardContent className="grid md:grid-cols-3 gap-y-2 text-sm p-4 pt-0">
                         <div className="flex items-center justify-between border-b pb-2 md:border-b-0 md:flex-col md:items-start md:border-r md:pr-4">
-                            <span className="text-muted-foreground flex items-center gap-2"><Zap className="text-icon"/> Algorithm</span>
-                            <span className="font-mono font-bold">SHA-256</span>
+                            <span className="text-muted-foreground flex items-center gap-2 text-xs"><Zap className="text-icon"/> Algorithm</span>
+                            <span className="font-mono font-bold text-sm">SHA-256</span>
                         </div>
                         <div className="flex items-center justify-between border-b pb-2 md:border-b-0 md:flex-col md:items-start md:border-r md:px-4">
-                            <span className="text-muted-foreground flex items-center gap-2"><Clock className="text-icon"/> Next Block Est.</span>
-                            <span className="font-mono font-bold">~7 min 45s</span>
+                            <span className="text-muted-foreground flex items-center gap-2 text-xs"><Clock className="text-icon"/> Next Block Est.</span>
+                            <span className="font-mono font-bold text-sm">~7 min 45s</span>
                         </div>
                         <div className="flex items-center justify-between md:flex-col md:items-start md:pl-4">
-                            <span className="text-muted-foreground flex items-center gap-2"><Wallet className="text-icon"/> Next Deposit</span>
-                            <span className="font-mono font-bold">11:30 PM PST</span>
+                            <span className="text-muted-foreground flex items-center gap-2 text-xs"><Wallet className="text-icon"/> Next Deposit</span>
+                            <span className="font-mono font-bold text-sm">11:30 PM PST</span>
                         </div>
                     </CardContent>
                 </Card>
