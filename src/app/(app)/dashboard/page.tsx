@@ -3,13 +3,21 @@
 import { Activity, Bitcoin, Shield, Zap, Clock, List, Wallet, AlertTriangle } from "lucide-react";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { ProfitabilityChart } from "@/components/dashboard/profitability-chart";
+import { MiningHistoryChart } from "@/components/dashboard/mining-history-chart";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { handleThreatAssessment } from "@/app/actions";
 import { Loader2 } from "lucide-react";
-import type { ThreatAssessmentOutput } from "@/ai/flows/threat-assessment";
 
+// In a real app, this would be imported from the flow file.
+// We are defining it here to avoid the "use server" export error.
+type ThreatAssessmentOutput = {
+  threatLevel: "None" | "Low" | "Medium" | "High";
+  threatType: string;
+  recommendation: string;
+  summary: string;
+}
 type ThreatLevel = "None" | "Low" | "Medium" | "High";
 
 export default function DashboardPage() {
@@ -74,6 +82,10 @@ export default function DashboardPage() {
 
     return (
         <div className="flex flex-col gap-6">
+            <div className="grid gap-6 lg:grid-cols-2">
+                <ProfitabilityChart />
+                <MiningHistoryChart />
+            </div>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -138,10 +150,7 @@ export default function DashboardPage() {
 
             </div>
             <div className="grid gap-6 lg:grid-cols-3">
-                <div className="lg:col-span-2">
-                    <ProfitabilityChart />
-                </div>
-                 <Card>
+                 <Card className="lg:col-span-3">
                     <CardHeader>
                         <CardTitle className="flex items-center gap-2 underline text-glow">
                             <List className="text-icon"/>
@@ -151,16 +160,16 @@ export default function DashboardPage() {
                             Details about the current mining tasks.
                         </CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-4 text-sm">
-                        <div className="flex items-center justify-between border-b pb-2">
+                    <CardContent className="grid md:grid-cols-3 gap-y-4 text-sm">
+                        <div className="flex items-center justify-between border-b pb-2 md:border-b-0 md:flex-col md:items-start md:border-r md:pr-4">
                             <span className="text-muted-foreground flex items-center gap-2"><Zap className="text-icon"/> Algorithm</span>
                             <span className="font-mono font-bold">SHA-256</span>
                         </div>
-                        <div className="flex items-center justify-between border-b pb-2">
+                        <div className="flex items-center justify-between border-b pb-2 md:border-b-0 md:flex-col md:items-start md:border-r md:px-4">
                             <span className="text-muted-foreground flex items-center gap-2"><Clock className="text-icon"/> Next Block Est.</span>
                             <span className="font-mono font-bold">~7 min 45s</span>
                         </div>
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between md:flex-col md:items-start md:pl-4">
                             <span className="text-muted-foreground flex items-center gap-2"><Wallet className="text-icon"/> Next Deposit</span>
                             <span className="font-mono font-bold">11:30 PM PST</span>
                         </div>
