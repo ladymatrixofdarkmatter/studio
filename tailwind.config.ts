@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['monospace'],
-        headline: ['monospace'],
-        code: ['monospace'],
+        body: ['var(--font-space-mono)', 'monospace'],
+        headline: ['var(--font-space-mono)', 'monospace'],
+        code: ['var(--font-space-mono)', 'monospace'],
       },
       fontWeight: {
         extrabold: '700',
