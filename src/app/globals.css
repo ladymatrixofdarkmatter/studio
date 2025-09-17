@@ -32,12 +32,12 @@
     --icon: 210 100% 50%; /* Neon Blue */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 300 80% 60%;
+    --sidebar-primary: 90 70% 50%;
     --sidebar-primary-foreground: 0 0% 9%;
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 300 80% 60%;
-    --sidebar-ring: 300 80% 60%;
+    --sidebar-border: 90 70% 50%;
+    --sidebar-ring: 90 70% 50%;
   }
 
   .dark {
@@ -68,12 +68,12 @@
     --icon: 210 100% 50%; /* Neon Blue */
     --sidebar-background: 240 10% 3.9%;
     --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 300 80% 60%;
+    --sidebar-primary: 90 70% 50%;
     --sidebar-primary-foreground: 0 0% 9%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 300 80% 60%;
-    --sidebar-ring: 300 80% 60%;
+    --sidebar-accent: 90 70% 50%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 90 70% 50%;
+    --sidebar-ring: 90 70% 50%;
   }
 }
 
