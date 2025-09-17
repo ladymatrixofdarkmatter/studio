@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 const StatCard = ({ title, value, tooltip, icon }: { title: string, value: string, tooltip: string, icon: React.ReactNode }) => (
     <Card>
         <CardHeader className="pb-2">
-            <CardTitle className="text-lg flex items-center justify-between underline">
+            <CardTitle className="text-lg flex items-center justify-between underline text-glow">
                 <div className="flex items-center gap-2">
                     {icon}
                     <span>{title}</span>
@@ -53,7 +53,7 @@ export default function LearningHubPage() {
   return (
     <div className="container mx-auto p-4">
       <div className="text-center mb-8">
-        <h1 className="text-4xl font-bold font-headline mb-2 underline">Blockchain Explorer</h1>
+        <h1 className="text-4xl font-bold font-headline mb-2 underline text-glow">Blockchain Explorer</h1>
         <p className="text-lg text-muted-foreground">An interactive overview of the mining process.</p>
       </div>
 
@@ -86,7 +86,7 @@ export default function LearningHubPage() {
 
       <Card>
         <CardHeader>
-            <CardTitle className="underline">Latest Blocks</CardTitle>
+            <CardTitle className="underline text-glow">Latest Blocks</CardTitle>
             <CardDescription>A real-time feed of new blocks being added to the blockchain.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

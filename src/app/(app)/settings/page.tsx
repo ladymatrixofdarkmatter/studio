@@ -48,7 +48,7 @@ export default function SettingsPage() {
     <div className="max-w-2xl mx-auto">
       <Card>
         <CardHeader>
-          <CardTitle className="underline">Settings</CardTitle>
+          <CardTitle className="underline text-glow">Settings</CardTitle>
           <CardDescription>
             Manage your payout settings and preferences.
           </CardDescription>

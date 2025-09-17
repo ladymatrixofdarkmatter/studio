@@ -23,7 +23,7 @@ export default function DashboardPage() {
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium underline">Mining Status</CardTitle>
+                        <CardTitle className="text-sm font-medium underline text-glow">Mining Status</CardTitle>
                         <Activity className="h-4 w-4 text-icon" />
                     </CardHeader>
                     <CardContent>
@@ -53,7 +53,7 @@ export default function DashboardPage() {
                 />
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium underline">Threat Monitor</CardTitle>
+                        <CardTitle className="text-sm font-medium underline text-glow">Threat Monitor</CardTitle>
                         <Shield className="h-4 w-4 text-icon" />
                     </CardHeader>
                     <CardContent>
@@ -71,7 +71,7 @@ export default function DashboardPage() {
                 </div>
                  <Card>
                     <CardHeader>
-                        <CardTitle className="flex items-center gap-2 underline">
+                        <CardTitle className="flex items-center gap-2 underline text-glow">
                             <List className="text-icon"/>
                             Mining Operations
                         </CardTitle>

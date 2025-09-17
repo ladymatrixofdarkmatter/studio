@@ -60,7 +60,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-3 p-1">
             <AppLogo className="text-primary" />
-            <span className="text-xl font-bold font-headline underline">
+            <span className="text-xl font-bold font-headline underline text-glow">
               HashForge
             </span>
           </div>
@@ -74,7 +74,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     asChild
                     isActive={pathname.startsWith(item.href)}
                     tooltip={item.label}
-                    className="font-bold underline"
+                    className="font-bold underline text-glow"
                   >
                     <Link href={item.href}>
                       {item.icon}
@@ -93,7 +93,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-               <Link href="/settings" className="relative px-4 py-2 text-sm font-headline underline text-lavender hover:text-lavender/80">
+               <Link href="/settings" className="relative px-4 py-2 text-sm font-headline underline text-lavender hover:text-lavender/80 text-glow">
                 Solo Miner
               </Link>
             </DropdownMenuTrigger>

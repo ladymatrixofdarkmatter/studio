@@ -60,7 +60,7 @@ export function ProfitabilityChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="underline">Real-Time Profitability</CardTitle>
+        <CardTitle className="underline text-glow">Real-Time Profitability</CardTitle>
         <CardDescription>
           Estimated earnings in USD over the last 10 minutes.
         </CardDescription>

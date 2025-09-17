@@ -72,7 +72,7 @@ function AutomatedSetupForm() {
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="underline">Simplified Mining Setup</CardTitle>
+          <CardTitle className="underline text-glow">Simplified Mining Setup</CardTitle>
           <CardDescription>
             Enter your hardware specs to automatically get the best mining configuration.
           </CardDescription>
@@ -140,7 +140,7 @@ function AutomatedSetupForm() {
           <>
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 underline"><Settings className="text-icon" />Optimal Mining Parameters</CardTitle>
+                <CardTitle className="flex items-center gap-2 underline text-glow"><Settings className="text-icon" />Optimal Mining Parameters</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-sm">
                 <div className="flex justify-between"><span className="text-muted-foreground">Algorithm</span><span className="font-mono font-bold">{result.miningParameters.algorithm}</span></div>
@@ -153,7 +153,7 @@ function AutomatedSetupForm() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 underline"><Cpu className="text-icon" />Hardware Compatibility</CardTitle>
+                <CardTitle className="flex items-center gap-2 underline text-glow"><Cpu className="text-icon" />Hardware Compatibility</CardTitle>
               </CardHeader>
               <CardContent>
                 {result.hardwareCompatibility.isCompatible ? (
@@ -204,7 +204,7 @@ function CompatibilityForm() {
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle className="underline">Hardware Compatibility Checker</CardTitle>
+          <CardTitle className="underline text-glow">Hardware Compatibility Checker</CardTitle>
           <CardDescription>Let our AI expert validate if your hardware is ready for mining.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -233,7 +233,7 @@ function CompatibilityForm() {
         {!isLoading && !result && ( <Card className="flex flex-col items-center justify-center h-full"><CardContent className="text-center p-6"><FileQuestion className="mx-auto h-12 w-12 text-muted-foreground mb-4" /><p className="text-lg font-semibold">Awaiting Check</p><p className="text-muted-foreground">Fill out the form to see your compatibility report.</p></CardContent></Card> )}
         {result && (
           <Card className="h-full">
-            <CardHeader><CardTitle className="underline">Compatibility Report</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="underline text-glow">Compatibility Report</CardTitle></CardHeader>
             <CardContent className="flex flex-col items-center justify-center text-center space-y-4">
               {result.isCompatible ? (
                 <><CheckCircle className="h-16 w-16 text-accent" /><h3 className="text-2xl font-bold">Compatible</h3><Badge variant="outline" className="border-accent text-accent">Ready to Mine!</Badge></>

@@ -55,7 +55,7 @@ export default function DeveloperPage() {
     <div className="grid gap-6 lg:grid-cols-2">
       <Card className="lg:col-span-2">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 underline">
+          <CardTitle className="flex items-center gap-2 underline text-glow">
             <Terminal className="text-icon" />
             Developer Console
           </CardTitle>
@@ -87,7 +87,7 @@ export default function DeveloperPage() {
       
       <Card>
         <CardHeader>
-            <CardTitle className="flex items-center gap-2 underline"><Zap className="text-icon" /> Advanced Settings</CardTitle>
+            <CardTitle className="flex items-center gap-2 underline text-glow"><Zap className="text-icon" /> Advanced Settings</CardTitle>
             <CardDescription>Fine-tune the application's behavior.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -110,7 +110,7 @@ export default function DeveloperPage() {
 
        <Card>
         <CardHeader>
-            <CardTitle className="flex items-center gap-2 underline"><HardDrive className="text-icon" /> Mining Endpoint</CardTitle>
+            <CardTitle className="flex items-center gap-2 underline text-glow"><HardDrive className="text-icon" /> Mining Endpoint</CardTitle>
             <CardDescription>Configure the connection to the mining pool.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
