@@ -74,20 +74,20 @@ const dataSources: Record<TimeRange, any[]> = {
 const chartConfig = {
   hashforge: {
     label: "HashForge Pool",
-    color: "hsl(var(--chart-3))",
-  },
-  foundry: {
-    label: "Foundry USA",
-    color: "hsl(var(--chart-2))",
-  },
-antpool: {
-    label: "AntPool",
-    color: "hsl(var(--chart-1))",
+    color: "hsl(var(--lavender))",
   },
   viabtc: {
     label: "ViaBTC",
-    color: "hsl(var(--chart-4))",
-  }
+    color: "hsl(var(--icon))",
+  },
+  antpool: {
+    label: "AntPool",
+    color: "hsl(var(--chart-2))",
+  },
+  foundry: {
+    label: "Foundry USA",
+    color: "hsl(var(--chart-1))",
+  },
 } satisfies ChartConfig;
 
 const timeFormatters: Record<TimeRange, (date: Date) => string> = {
@@ -132,6 +132,8 @@ export function ProfitabilityChart() {
     return stats;
   }, [activeData, visiblePools]);
 
+  const chartOrder = ["hashforge", "viabtc", "antpool", "foundry"];
+
   return (
     <Card>
       <CardHeader>
@@ -152,7 +154,7 @@ export function ProfitabilityChart() {
         </div>
       </CardHeader>
       <CardContent className="pt-0">
-        <div className="h-48 w-full">
+        <div className="h-64 w-full">
           <ChartContainer config={chartConfig}>
             <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -20, bottom: -10 }}>
               <defs>
@@ -189,7 +191,7 @@ export function ProfitabilityChart() {
           </ChartContainer>
         </div>
          <div className="flex items-center justify-center flex-wrap gap-x-4 gap-y-1 mt-4">
-            {Object.keys(chartConfig).map(key => (
+            {chartOrder.map(key => (
                 <div key={key} className="flex items-center space-x-1.5">
                     <Checkbox
                         id={key}
