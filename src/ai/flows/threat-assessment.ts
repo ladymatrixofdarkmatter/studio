@@ -11,12 +11,12 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const ThreatAssessmentInputSchema = z.object({
+const ThreatAssessmentInputSchema = z.object({
   simulatedLog: z.string().describe('A simulated log of network activity to be analyzed for threats.'),
 });
 export type ThreatAssessmentInput = z.infer<typeof ThreatAssessmentInputSchema>;
 
-export const ThreatAssessmentOutputSchema = z.object({
+const ThreatAssessmentOutputSchema = z.object({
   threatLevel: z.enum(["None", "Low", "Medium", "High"]).describe("The assessed threat level."),
   threatType: z.string().describe("The category of the threat, e.g., 'Malware', 'Unauthorized Access', 'Network Anomaly', or 'None'."),
   recommendation: z.string().describe("A specific, actionable step to mitigate the threat."),

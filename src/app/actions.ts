@@ -2,7 +2,7 @@
 
 import { automatedMiningSetup, AutomatedMiningSetupInput } from "@/ai/flows/automated-mining-setup";
 import { hardwareCompatibilityAssessment, HardwareCompatibilityAssessmentInput } from "@/ai/flows/hardware-compatibility-assessment";
-import { threatAssessment, ThreatAssessmentInput, ThreatAssessmentOutput } from "@/ai/flows/threat-assessment";
+import { threatAssessment, type ThreatAssessmentInput, type ThreatAssessmentOutput } from "@/ai/flows/threat-assessment";
 
 
 export async function handleAutomatedSetup(input: AutomatedMiningSetupInput) {
