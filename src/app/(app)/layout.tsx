@@ -56,7 +56,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar className="border-r-2 border-sidebar-border shadow-[0_0_15px_hsl(var(--lavender)_/_0.5)]">
+      <Sidebar className="border-r-2 border-sidebar-border shadow-[0_0_15px_hsl(var(--lavender)_/_0.25)]">
         <SidebarHeader>
           <div className="flex items-center gap-3 p-1">
             <AppLogo className="text-primary" />
@@ -66,7 +66,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <div className="m-2 flex flex-1 flex-col rounded-lg border-2 border-primary shadow-[0_0_15px_hsl(var(--lavender)_/_0.5)]">
+          <div className="m-2 flex flex-1 flex-col rounded-lg border-2 border-primary shadow-[0_0_15px_hsl(var(--lavender)_/_0.25)]">
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.href}>
@@ -87,7 +87,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset className={cn("border-2 border-lavender m-2 rounded-lg shadow-[0_0_15px_hsl(var(--lavender)_/_0.5)]")}>
+      <SidebarInset className={cn("border-2 border-lavender m-2 rounded-lg shadow-[0_0_15px_hsl(var(--lavender)_/_0.25)]")}>
          {showDisclaimer && <BetaDisclaimerDialog onAcknowledge={handleAcknowledge} />}
         <header className="flex h-14 items-center justify-between border-b px-4 md:justify-end">
           <SidebarTrigger className="md:hidden" />
