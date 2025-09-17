@@ -56,7 +56,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarProvider>
-      <Sidebar className="border-r-2 border-primary/50 shadow-[0_0_15px_hsl(var(--primary))] shadow-primary/50">
+      <Sidebar className="border-r-2 border-sidebar-primary/50 shadow-[0_0_15px_hsl(var(--sidebar-primary))] shadow-sidebar-primary/50">
         <SidebarHeader>
           <div className="flex items-center gap-3 p-1">
             <AppLogo className="text-primary" />
