@@ -11,7 +11,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Gauge, Cpu, Settings, Wrench } from "lucide-react";
+import { Gauge, Cpu, Settings, Wrench, Code, BookOpen } from "lucide-react";
 import AppLogo from "@/components/app-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -33,6 +33,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     { href: "/dashboard", icon: <Gauge />, label: "Dashboard" },
     { href: "/setup", icon: <Wrench />, label: "Automated Setup" },
     { href: "/compatibility", icon: <Cpu />, label: "Compatibility" },
+    { href: "/learning-hub", icon: <BookOpen />, label: "Learning Hub" },
+    { href: "/developer", icon: <Code />, label: "Developer" },
     { href: "/settings", icon: <Settings />, label: "Settings" },
   ];
 
@@ -53,7 +55,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <SidebarMenuItem key={item.href}>
                 <SidebarMenuButton
                   asChild
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
                 >
                   <Link href={item.href}>
