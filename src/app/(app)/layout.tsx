@@ -89,7 +89,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset className={cn("border-2 border-lavender m-2 rounded-lg shadow-[0_0_15px_hsl(var(--lavender)_/_0.75)]")}>
          {showDisclaimer && <BetaDisclaimerDialog onAcknowledge={handleAcknowledge} />}
-        <header className="flex h-14 items-center justify-between border-b px-4 md:justify-end">
+        <header className="flex h-14 items-center justify-between border-b border-sidebar-border px-4 md:justify-end">
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
