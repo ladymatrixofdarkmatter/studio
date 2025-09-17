@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -78,9 +79,9 @@ export async function automatedMiningSetup(input: AutomatedMiningSetupInput): Pr
 
 const prompt = ai.definePrompt({
   name: 'automatedMiningSetupPrompt',
-  tools: [identifyOptimalMiningParameters, assessHardwareCompatibility],
   input: {schema: AutomatedMiningSetupInputSchema},
   output: {schema: AutomatedMiningSetupOutputSchema},
+  tools: [identifyOptimalMiningParameters, assessHardwareCompatibility],
   prompt: `You are an AI assistant that helps users set up Bitcoin mining on their Windows PC.
 
 The user will provide their hardware specifications, including CPU model, GPU model, RAM capacity, and storage type.
