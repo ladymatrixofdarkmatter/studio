@@ -17,7 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { ChartTooltipContent } from "@/components/ui/chart";
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 
 const generateInitialData = () => {
   const data = [];
@@ -30,6 +30,12 @@ const generateInitialData = () => {
   return data;
 };
 
+const chartConfig = {
+  profit: {
+    label: "Profit",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
 
 export function ProfitabilityChart() {
   const [data, setData] = useState(generateInitialData());
@@ -61,7 +67,7 @@ export function ProfitabilityChart() {
       </CardHeader>
       <CardContent>
         <div className="h-80 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          <ChartContainer config={chartConfig}>
             <AreaChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
               <defs>
                 <linearGradient id="colorProfit" x1="0" y1="0" x2="0" y2="1">
@@ -89,7 +95,7 @@ export function ProfitabilityChart() {
                 }}
               />
             </AreaChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         </div>
       </CardContent>
     </Card>
