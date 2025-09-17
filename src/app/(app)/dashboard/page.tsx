@@ -27,7 +27,7 @@ export default function DashboardPage() {
     useEffect(() => {
         const checkThreats = async () => {
             setIsCheckingThreats(true);
-            const response = await handleThreatAssessment({ simulatedLog: "Unusual outbound connection to 192.168.1.105:8080 detected from miner process." });
+            const response = await handleThreatAssessment({ simulatedLog: "immediately investigate the miner process on the source host for unauthorized activity or compromise, and block the outbound connection to 192.168.1.105:8080" });
             if (response.success && response.data) {
                 setThreatAssessment(response.data);
             } else {
