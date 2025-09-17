@@ -85,6 +85,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    text-shadow: 0 0 15px hsl(var(--accent) / 0.85);
+  }
+  .underline {
+    text-shadow: 0 0 8px hsl(var(--accent) / 0.75);
   }
 }

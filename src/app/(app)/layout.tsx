@@ -74,7 +74,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     asChild
                     isActive={pathname.startsWith(item.href)}
                     tooltip={item.label}
-                    className="font-bold"
+                    className="font-bold underline"
                   >
                     <Link href={item.href}>
                       {item.icon}
