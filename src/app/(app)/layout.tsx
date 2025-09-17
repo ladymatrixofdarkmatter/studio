@@ -65,24 +65,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </span>
           </div>
         </SidebarHeader>
-        <SidebarContent className="border-2 border-primary rounded-lg m-2">
-          <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname.startsWith(item.href)}
-                  tooltip={item.label}
-                  className="font-bold"
-                >
-                  <Link href={item.href}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </Link>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+        <SidebarContent>
+          <div className="m-2 flex flex-1 flex-col rounded-lg border-2 border-primary">
+            <SidebarMenu>
+              {navItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname.startsWith(item.href)}
+                    tooltip={item.label}
+                    className="font-bold"
+                  >
+                    <Link href={item.href}>
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </div>
         </SidebarContent>
       </Sidebar>
       <SidebarInset className={cn("border-2 border-lavender m-2 rounded-lg shadow-[0_0_15px_hsl(var(--lavender))]")}>
