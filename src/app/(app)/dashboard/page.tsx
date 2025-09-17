@@ -1,10 +1,10 @@
 "use client";
 
-import { Activity, Bitcoin, Shield, Zap } from "lucide-react";
+import { Activity, Bitcoin, Shield, Zap, Clock, List, Wallet } from "lucide-react";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { ProfitabilityChart } from "@/components/dashboard/profitability-chart";
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function DashboardPage() {
@@ -65,8 +65,35 @@ export default function DashboardPage() {
                 </Card>
 
             </div>
-            <div>
-                <ProfitabilityChart />
+            <div className="grid gap-6 lg:grid-cols-3">
+                <div className="lg:col-span-2">
+                    <ProfitabilityChart />
+                </div>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                            <List />
+                            Mining Operations
+                        </CardTitle>
+                        <CardDescription>
+                            Details about the current mining tasks.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4 text-sm">
+                        <div className="flex items-center justify-between border-b pb-2">
+                            <span className="text-muted-foreground flex items-center gap-2"><Zap /> Algorithm</span>
+                            <span className="font-mono font-bold">SHA-256</span>
+                        </div>
+                        <div className="flex items-center justify-between border-b pb-2">
+                            <span className="text-muted-foreground flex items-center gap-2"><Clock /> Next Block Est.</span>
+                            <span className="font-mono font-bold">~7 min 45s</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <span className="text-muted-foreground flex items-center gap-2"><Wallet /> Next Deposit</span>
+                            <span className="font-mono font-bold">11:30 PM PST</span>
+                        </div>
+                    </CardContent>
+                </Card>
             </div>
         </div>
     );

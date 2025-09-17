@@ -11,7 +11,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Gauge, Cpu, Settings, Wrench, Code, BookOpen } from "lucide-react";
+import { Gauge, Cpu, Settings, Wrench, Code, BookOpen, List } from "lucide-react";
 import AppLogo from "@/components/app-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
