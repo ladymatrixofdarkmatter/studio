@@ -1,9 +1,11 @@
+
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Bitcoin, Cpu, Zap, Network, HelpCircle, ArrowRight, Clock, Box } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { HashPowerDistributionChart } from "@/components/learning-hub/hash-power-distribution-chart";
 
 const StatCard = ({ title, value, tooltip, icon }: { title: string, value: string, tooltip: string, icon: React.ReactNode }) => (
     <Card>
@@ -51,13 +53,13 @@ const Block = ({ height, transactions, size, miner }: { height: number, transact
 
 export default function LearningHubPage() {
   return (
-    <div className="container mx-auto p-4">
-      <div className="text-center mb-8">
+    <div className="container mx-auto p-4 space-y-8">
+      <div className="text-center">
         <h1 className="text-4xl font-bold font-headline mb-2 underline text-glow">Blockchain Explorer</h1>
         <p className="text-lg text-muted-foreground">An interactive overview of the mining process.</p>
       </div>
 
-       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <StatCard
                 title="Hashrate"
                 value="125.3 TH/s"
@@ -82,6 +84,42 @@ export default function LearningHubPage() {
                 tooltip="The amount of new Bitcoin rewarded to the miner who successfully solves a block. This halves approximately every four years."
                 icon={<Bitcoin className="text-icon" />}
             />
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="underline text-glow">Key Concepts</CardTitle>
+                        <CardDescription>Understand the fundamentals of blockchain and mining.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Accordion type="single" collapsible className="w-full">
+                            <AccordionItem value="item-1">
+                                <AccordionTrigger>What is a Hash?</AccordionTrigger>
+                                <AccordionContent>
+                                A hash is a unique, fixed-size string of characters that is generated from a piece of data. In Bitcoin, the SHA-256 algorithm is used to hash transaction data. It's a one-way function, meaning you can't reverse it to get the original data. Miners compete to find a specific hash to create a new block.
+                                </AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-2">
+                                <AccordionTrigger>What is Proof-of-Work?</AccordionTrigger>
+                                <AccordionContent>
+                                Proof-of-Work (PoW) is the consensus mechanism that Bitcoin uses to secure its network. It requires miners to perform a huge number of computations to find a valid hash for the next block. This "work" proves they have expended computational effort, which prevents spam and secures the network.
+                                </AccordionContent>
+                            </AccordionItem>
+                            <AccordionItem value="item-3">
+                                <AccordionTrigger>What is a Block Reward?</AccordionTrigger>
+                                <AccordionContent>
+                                The block reward is a fixed amount of new Bitcoin that is awarded to the miner who successfully solves the computational puzzle and adds a new block to the blockchain. This reward, combined with transaction fees, is the economic incentive for miners to maintain the network. The reward halves approximately every four years in an event called the "halving".
+                                </AccordionContent>
+                            </AccordionItem>
+                        </Accordion>
+                    </CardContent>
+                </Card>
+            </div>
+            <div className="lg:col-span-2">
+                <HashPowerDistributionChart />
+            </div>
         </div>
 
       <Card>
