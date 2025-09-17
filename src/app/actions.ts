@@ -2,6 +2,8 @@
 
 import { automatedMiningSetup, AutomatedMiningSetupInput } from "@/ai/flows/automated-mining-setup";
 import { hardwareCompatibilityAssessment, HardwareCompatibilityAssessmentInput } from "@/ai/flows/hardware-compatibility-assessment";
+import { threatAssessment, ThreatAssessmentInput } from "@/ai/flows/threat-assessment";
+
 
 export async function handleAutomatedSetup(input: AutomatedMiningSetupInput) {
     try {
@@ -20,5 +22,15 @@ export async function handleCompatibilityCheck(input: HardwareCompatibilityAsses
     } catch (error) {
         console.error(error);
         return { success: false, error: "Failed to run compatibility check." };
+    }
+}
+
+export async function handleThreatAssessment(input: ThreatAssessmentInput) {
+    try {
+        const result = await threatAssessment(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error(error);
+        return { success: false, error: "Failed to run threat assessment." };
     }
 }

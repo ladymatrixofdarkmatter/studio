@@ -6,17 +6,60 @@ import { ProfitabilityChart } from "@/components/dashboard/profitability-chart";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { handleThreatAssessment } from "@/app/actions";
+import { Loader2 } from "lucide-react";
+
+type ThreatStatus = "Secure" | "Vulnerable" | "Unknown";
 
 export default function DashboardPage() {
     const [hashrate, setHashrate] = useState(0);
+    const [threatStatus, setThreatStatus] = useState<ThreatStatus>("Unknown");
+    const [threatDescription, setThreatDescription] = useState("Analyzing network traffic...");
+    const [isCheckingThreats, setIsCheckingThreats] = useState(true);
 
     useEffect(() => {
-        // Simulate hashrate fluctuations
         const interval = setInterval(() => {
-            setHashrate(Math.random() * 20 + 110); // Random hashrate between 110-130 TH/s
+            setHashrate(Math.random() * 20 + 110); 
         }, 2000);
         return () => clearInterval(interval);
     }, []);
+
+    useEffect(() => {
+        const checkThreats = async () => {
+            setIsCheckingThreats(true);
+            const response = await handleThreatAssessment({ simulatedLog: "Checking for unauthorized access attempts..." });
+            if (response.success && response.data) {
+                setThreatStatus(response.data.isSecure ? "Secure" : "Vulnerable");
+                setThreatDescription(response.data.assessment);
+            } else {
+                setThreatStatus("Unknown");
+                setThreatDescription("Could not assess network threats.");
+            }
+            setIsCheckingThreats(false);
+        };
+        checkThreats();
+    }, []);
+
+    const getThreatBadgeVariant = () => {
+        switch (threatStatus) {
+            case "Secure":
+                return "outline";
+            case "Vulnerable":
+                return "destructive";
+            default:
+                return "secondary";
+        }
+    };
+     const getThreatColor = () => {
+        switch (threatStatus) {
+            case "Secure":
+                return "text-accent";
+            case "Vulnerable":
+                return "text-destructive";
+            default:
+                return "text-muted-foreground";
+        }
+    };
 
     return (
         <div className="flex flex-col gap-6">
@@ -57,9 +100,16 @@ export default function DashboardPage() {
                         <Shield className="h-4 w-4 text-icon" />
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">Secure</div>
+                        {isCheckingThreats ? (
+                            <div className="flex items-center gap-2">
+                                <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                                <div className="text-2xl font-bold">Analyzing...</div>
+                            </div>
+                        ) : (
+                           <div className={`text-2xl font-bold ${getThreatColor()}`}>{threatStatus}</div>
+                        )}
                         <div className="text-xs text-muted-foreground">
-                           <Badge variant="outline" className="border-accent text-accent">No threats detected</Badge>
+                           <Badge variant={getThreatBadgeVariant()} className={getThreatColor()}>{threatDescription}</Badge>
                         </div>
                     </CardContent>
                 </Card>
