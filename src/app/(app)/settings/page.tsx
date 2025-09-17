@@ -29,7 +29,7 @@ export default function SettingsPage() {
   });
 
   useEffect(() => {
-    const savedSettings = localStorage.getItem("minerEaseSettings");
+    const savedSettings = localStorage.getItem("hashForgeSettings");
     if (savedSettings) {
       const { walletAddress, autoPayout } = JSON.parse(savedSettings);
       form.reset({ walletAddress, autoPayout });
@@ -37,7 +37,7 @@ export default function SettingsPage() {
   }, [form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    localStorage.setItem("minerEaseSettings", JSON.stringify(values));
+    localStorage.setItem("hashForgeSettings", JSON.stringify(values));
     toast({
       title: "Settings Saved",
       description: "Your payout information has been updated.",

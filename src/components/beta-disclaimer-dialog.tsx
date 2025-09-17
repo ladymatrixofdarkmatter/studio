@@ -21,7 +21,7 @@ export function BetaDisclaimerDialog({ onAcknowledge }: { onAcknowledge: () => v
             Beta Software Notice
           </AlertDialogTitle>
           <AlertDialogDescription className="pt-4">
-            Welcome to MinerEase! Please be aware that this software is currently in beta and is intended for demonstration and educational purposes only.
+            Welcome to HashForge! Please be aware that this software is currently in beta and is intended for demonstration and educational purposes only.
             <br /><br />
             As a beta version, it may contain bugs, errors, or inaccuracies. All features, including simulated mining and financial data, are illustrative and should not be considered real financial advice or results. By using this application, you acknowledge that you are doing so at your own risk. The developers assume no liability for any issues, damages, or losses that may arise from its use.
           </AlertDialogDescription>

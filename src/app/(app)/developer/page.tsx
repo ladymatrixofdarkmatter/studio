@@ -10,7 +10,7 @@ import { Terminal, HardDrive, Zap, Code } from "lucide-react";
 
 export default function DeveloperPage() {
   const [command, setCommand] = useState("");
-  const [output, setOutput] = useState<string[]>(["Welcome to the MinerEase developer console.", "Type 'help' to see available commands."]);
+  const [output, setOutput] = useState<string[]>(["Welcome to the HashForge developer console.", "Type 'help' to see available commands."]);
   const outputRef = useRef<HTMLDivElement>(null);
 
   const executeCommand = (cmd: string) => {
@@ -28,7 +28,7 @@ export default function DeveloperPage() {
         setOutput([]);
         return;
       case "test-connection":
-        response = "Pinging mining-pool.minerease.io... Reply received. Connection successful.";
+        response = "Pinging mining-pool.hashforge.io... Reply received. Connection successful.";
         break;
       default:
         response = `Command not found: ${cmd}. Type 'help' for a list of commands.`;
@@ -116,7 +116,7 @@ export default function DeveloperPage() {
         <CardContent className="space-y-4">
             <div>
                 <Label htmlFor="endpoint-url">Endpoint URL</Label>
-                <Input id="endpoint-url" defaultValue="stratum+tcp://us-east.minerease-pool.io:3333" />
+                <Input id="endpoint-url" defaultValue="stratum+tcp://us-east.hashforge-pool.io:3333" />
             </div>
              <Button className="w-full">Update Endpoint</Button>
         </CardContent>

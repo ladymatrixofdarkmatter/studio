@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'MinerEase',
+  title: 'HashForge',
   description: 'Simplified Bitcoin mining for everyone.',
 };
 

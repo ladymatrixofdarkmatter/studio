@@ -90,7 +90,7 @@ export default function LearningHubPage() {
             <CardDescription>A real-time feed of new blocks being added to the blockchain.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-            <Block height={840225} transactions={2451} size="1.78 MB" miner="MinerEase Pool" />
+            <Block height={840225} transactions={2451} size="1.78 MB" miner="HashForge Pool" />
             <Block height={840224} transactions={3102} size="2.01 MB" miner="Foundry USA" />
             <Block height={840223} transactions={1988} size="1.55 MB" miner="AntPool" />
              <Block height={840222} transactions={2873} size="1.92 MB" miner="ViaBTC" />
