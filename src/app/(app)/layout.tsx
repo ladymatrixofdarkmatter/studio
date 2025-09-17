@@ -27,6 +27,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BetaDisclaimerDialog } from "@/components/beta-disclaimer-dialog";
 import { useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -84,7 +85,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset>
+      <SidebarInset className={cn("border-2 border-accent/50 shadow-[0_0_15px_hsl(var(--accent))] shadow-accent/50 m-2 rounded-lg")}>
          {showDisclaimer && <BetaDisclaimerDialog onAcknowledge={handleAcknowledge} />}
         <header className="flex h-14 items-center justify-between border-b px-4 md:justify-end">
           <SidebarTrigger className="md:hidden" />

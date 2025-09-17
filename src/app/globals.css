@@ -81,6 +81,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    text-shadow: 0 0 8px hsl(var(--accent) / 0.5);
+    text-shadow: 0 0 12px hsl(var(--accent) / 0.75);
   }
 }
