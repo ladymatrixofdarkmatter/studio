@@ -55,11 +55,11 @@ const dataSources: Record<TimeRange, any[]> = {
 const chartConfig = {
   user: {
     label: "Your Earnings",
-    color: "hsl(var(--chart-1))",
+    color: "hsl(var(--chart-2))",
   },
   premium: {
     label: "Premium Projection",
-    color: "hsl(var(--chart-5))",
+    color: "hsl(var(--chart-4))",
   },
 } satisfies ChartConfig;
 

@@ -74,11 +74,11 @@ const dataSources: Record<TimeRange, any[]> = {
 const chartConfig = {
   hashforge: {
     label: "HashForge Pool",
-    color: "hsl(var(--lavender))",
+    color: "hsl(var(--icon))",
   },
   viabtc: {
     label: "ViaBTC",
-    color: "hsl(var(--icon))",
+    color: "hsl(var(--lavender))",
   },
   antpool: {
     label: "AntPool",
@@ -105,23 +105,21 @@ export function ProfitabilityChart() {
     viabtc: false,
   });
 
-  const activeData = dataSources[timeRange];
-  
   const handleVisibilityChange = (pool: string, checked: boolean) => {
     setVisiblePools(prev => ({ ...prev, [pool]: checked }));
   };
   
-  const chartData = useMemo(() => activeData.map(d => ({
+  const chartData = useMemo(() => dataSources[timeRange].map(d => ({
       ...d,
       time: timeFormatters[timeRange](d.time),
-  })), [activeData, timeRange]);
+  })), [timeRange]);
 
   const aggregateStats = useMemo(() => {
     const stats: Record<string, { min: number; max: number; avg: number; label: string, color: string }> = {};
     const visiblePoolKeys = Object.keys(visiblePools).filter(key => visiblePools[key]);
 
     visiblePoolKeys.forEach(poolKey => {
-      const poolData = activeData.map(d => d[poolKey]).filter(v => v !== undefined);
+      const poolData = dataSources[timeRange].map(d => d[poolKey]).filter(v => v !== undefined);
       if (poolData.length > 0) {
         const min = Math.min(...poolData);
         const max = Math.max(...poolData);
@@ -130,7 +128,7 @@ export function ProfitabilityChart() {
       }
     });
     return stats;
-  }, [activeData, visiblePools]);
+  }, [dataSources, timeRange, visiblePools]);
 
   const chartOrder = ["hashforge", "viabtc", "antpool", "foundry"];
 
@@ -198,7 +196,6 @@ export function ProfitabilityChart() {
                         checked={visiblePools[key]}
                         onCheckedChange={(checked) => handleVisibilityChange(key, !!checked)}
                         className="h-3.5 w-3.5"
-                        style={{ color: chartConfig[key as keyof typeof chartConfig].color }}
                     />
                     <Label htmlFor={key} style={{ color: chartConfig[key as keyof typeof chartConfig].color }} className="font-medium text-xs">
                         {chartConfig[key as keyof typeof chartConfig].label}
