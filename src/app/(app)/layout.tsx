@@ -47,11 +47,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
 
   const navItems = [
-    { href: "/dashboard", icon: <Gauge />, label: "Dashboard" },
-    { href: "/setup", icon: <Wrench />, label: "Automated Setup" },
-    { href: "/learning-hub", icon: <BookOpen />, label: "Learning Hub" },
-    { href: "/developer", icon: <Code />, label: "Developer" },
-    { href: "/settings", icon: <Settings />, label: "Settings" },
+    { href: "/dashboard", icon: <Gauge className="text-icon"/>, label: "Dashboard" },
+    { href: "/setup", icon: <Wrench className="text-icon"/>, label: "Automated Setup" },
+    { href: "/learning-hub", icon: <BookOpen className="text-icon"/>, label: "Learning Hub" },
+    { href: "/developer", icon: <Code className="text-icon"/>, label: "Developer" },
+    { href: "/settings", icon: <Settings className="text-icon"/>, label: "Settings" },
   ];
 
   return (
