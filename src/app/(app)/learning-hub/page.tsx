@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { Bitcoin, Cpu, Zap, Network, HelpCircle, ArrowRight, Clock, Box } from "lucide-react";
+import { Bitcoin, Cpu, Zap, HelpCircle, ArrowRight, Clock, Box } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HashPowerDistributionChart } from "@/components/learning-hub/hash-power-distribution-chart";
 
