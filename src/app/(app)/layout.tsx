@@ -85,13 +85,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </SidebarMenu>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset className={cn("border-2 border-purple-400/50 shadow-[0_0_15px_hsl(var(--lavender))] m-2 rounded-lg")}>
+      <SidebarInset className={cn("border-2 border-lavender m-2 rounded-lg shadow-[0_0_15px_hsl(var(--lavender))]")}>
          {showDisclaimer && <BetaDisclaimerDialog onAcknowledge={handleAcknowledge} />}
         <header className="flex h-14 items-center justify-between border-b px-4 md:justify-end">
           <SidebarTrigger className="md:hidden" />
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-auto rounded-full px-4 py-2 text-sm font-headline">
+              <Button variant="ghost" className="relative h-auto rounded-full px-4 py-2 text-sm font-headline underline text-lavender">
                 Solo Miner
               </Button>
             </DropdownMenuTrigger>
