@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} dark`}>
-      <body className="font-body antialiased">
+      <body className="font-code antialiased">
         {children}
         <Toaster />
       </body>
