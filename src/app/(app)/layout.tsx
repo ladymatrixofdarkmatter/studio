@@ -48,7 +48,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { href: "/dashboard", icon: <Gauge />, label: "Dashboard" },
     { href: "/setup", icon: <Wrench />, label: "Automated Setup" },
-    { href: "/compatibility", icon: <Cpu />, label: "Compatibility" },
     { href: "/learning-hub", icon: <BookOpen />, label: "Learning Hub" },
     { href: "/developer", icon: <Code />, label: "Developer" },
     { href: "/settings", icon: <Settings />, label: "Settings" },
@@ -60,7 +59,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <div className="flex items-center gap-3 p-1">
             <AppLogo className="text-primary" />
-            <span className="text-xl font-semibold font-headline">
+            <span className="text-xl font-bold font-headline">
               HashForge
             </span>
           </div>
@@ -73,6 +72,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   asChild
                   isActive={pathname.startsWith(item.href)}
                   tooltip={item.label}
+                  className="font-bold"
                 >
                   <Link href={item.href}>
                     {item.icon}
