@@ -29,15 +29,19 @@ export default function SettingsPage() {
   });
 
   useEffect(() => {
-    const savedSettings = localStorage.getItem("hashForgeSettings");
+    const savedSettings = localStorage.getItem("minerEaseSettings");
     if (savedSettings) {
-      const { walletAddress, autoPayout } = JSON.parse(savedSettings);
-      form.reset({ walletAddress, autoPayout });
+      try {
+        const { walletAddress, autoPayout } = JSON.parse(savedSettings);
+        form.reset({ walletAddress, autoPayout });
+      } catch (e) {
+        console.error("Failed to parse settings from localStorage", e);
+      }
     }
   }, [form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    localStorage.setItem("hashForgeSettings", JSON.stringify(values));
+    localStorage.setItem("minerEaseSettings", JSON.stringify(values));
     toast({
       title: "Settings Saved",
       description: "Your payout information has been updated.",

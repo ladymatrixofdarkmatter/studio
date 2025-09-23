@@ -61,7 +61,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3 p-1">
             <AppLogo className="text-primary" />
             <span className="text-xl font-bold font-headline underline text-glow">
-              HashForge
+              MinerEase
             </span>
           </div>
         </SidebarHeader>
