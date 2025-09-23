@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { handleThreatAssessment } from "@/app/actions";
 import { Loader2 } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 // In a real app, this would be imported from the flow file.
 // We are defining it here to avoid the "use server" export error.
@@ -21,14 +22,16 @@ type ThreatAssessmentOutput = {
 type ThreatLevel = "None" | "Low" | "Medium" | "High";
 
 export default function DashboardPage() {
-    const [hashrate, setHashrate] = useState(0);
+    const [hashrate, setHashrate] = useState<number | null>(null);
     const [threatAssessment, setThreatAssessment] = useState<ThreatAssessmentOutput | null>(null);
     const [isCheckingThreats, setIsCheckingThreats] = useState(true);
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setHashrate(Math.random() * 20 + 110); 
-        }, 2000);
+        const setInitialHashrate = () => {
+             setHashrate(Math.random() * 20 + 110);
+        }
+        setInitialHashrate();
+        const interval = setInterval(setInitialHashrate, 2000);
         return () => clearInterval(interval);
     }, []);
 
@@ -105,15 +108,28 @@ export default function DashboardPage() {
                         </p>
                     </CardContent>
                 </Card>
-                <StatsCard
-                    title="Current Hashrate"
-                    value={`${hashrate.toFixed(2)} TH/s`}
-                    icon={<Zap className="h-4 w-4 text-icon" />}
-                    footer="SHA-256 Algorithm"
-                    className="p-2"
-                    valueClassName="text-xl"
-                    contentClassName="pb-2"
-                />
+                {hashrate === null ? (
+                    <Card className="p-2">
+                        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium underline text-glow">Current Hashrate</CardTitle>
+                            <Zap className="h-4 w-4 text-icon" />
+                        </CardHeader>
+                        <CardContent className="pb-2">
+                            <Skeleton className="h-7 w-32 mb-1" />
+                            <Skeleton className="h-3 w-24" />
+                        </CardContent>
+                    </Card>
+                ) : (
+                    <StatsCard
+                        title="Current Hashrate"
+                        value={`${hashrate.toFixed(2)} TH/s`}
+                        icon={<Zap className="h-4 w-4 text-icon" />}
+                        footer="SHA-256 Algorithm"
+                        className="p-2"
+                        valueClassName="text-xl"
+                        contentClassName="pb-2"
+                    />
+                )}
                 <StatsCard
                     title="Projected Earnings"
                     value="$22.45"
